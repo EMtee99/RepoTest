@@ -1,11 +1,10 @@
 import "dotenv/config";
-import express from "express";
-import healthRoute from "./routes/health.js";
+import { createApp } from "./app.js";
+import { TaskModel } from "./models/taskModel.js";
 
-const app = express();
+const taskModel = new TaskModel();
+const app = createApp(taskModel);
 const port = process.env.PORT || 3001;
-
-app.use("/api/health", healthRoute);
 
 app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
